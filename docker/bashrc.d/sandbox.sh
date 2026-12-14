@@ -1,4 +1,14 @@
 # Begruessung + Komfort in der Sandbox
+
+# Login-Shells (bash -l) lesen /etc/profile, das PATH fest neu setzt und
+# damit die Pfade aus dem Dockerfile (ENV PATH) verwirft. Hier wieder
+# voranstellen, ohne Eintraege doppelt aufzunehmen.
+for _p in /usr/local/cargo/bin /usr/local/go/bin "$HOME/go/bin" \
+          "$HOME/.local/bin" "$HOME/.npm-global/bin"; do
+  case ":$PATH:" in *":$_p:"*) ;; *) PATH="$_p:$PATH" ;; esac
+done
+unset _p
+export PATH
 export PS1='\[\e[32m\]sandbox\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]\$ '
 alias ll='ls -alF --color=auto'
 alias ls='ls --color=auto'
